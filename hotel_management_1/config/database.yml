@@ -1,0 +1,27 @@
+<% require "json" %>
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  <% if ENV["DB_HOST"] && !ENV["DB_HOST"].empty? %>
+  host: <%= ENV["DB_HOST"].to_json %>
+  <% end %>
+  <% if ENV["DB_USER"] && !ENV["DB_USER"].empty? %>
+  username: <%= ENV["DB_USER"].to_json %>
+  <% end %>
+  <% if ENV["DB_PASSWORD"] %>
+  password: <%= ENV["DB_PASSWORD"].to_json %>
+  <% end %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+
+development:
+  <<: *default
+  database: hotel_management_development
+
+test:
+  <<: *default
+  database: hotel_management_test
+
+production:
+  <<: *default
+  database: hotel_management_production

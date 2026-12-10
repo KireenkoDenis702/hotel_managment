@@ -1,0 +1,3 @@
+= form_with url: bookings_path, method: :post do |f|
+  p Форма бронирования будет реализована в следующей лабораторной.
+  = f.submit "Забронировать", disabled: true, class: "btn btn-secondary"

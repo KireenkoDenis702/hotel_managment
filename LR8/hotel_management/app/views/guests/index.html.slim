@@ -1,0 +1,15 @@
+h1 Гости
+table.table.table-striped
+  thead
+    tr
+      th name
+      th email
+      th phone
+      th Детали
+  tbody
+    - @guests.each do |record|
+      tr
+        td = record.name
+        td = record.email
+        td = record.phone
+        td = link_to "Открыть", guest_path(record)

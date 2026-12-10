@@ -1,0 +1,17 @@
+h1 Номера
+table.table.table-striped
+  thead
+    tr
+      th number
+      th room_type
+      th price_per_night
+      th capacity
+      th Детали
+  tbody
+    - @rooms.each do |record|
+      tr
+        td = record.number
+        td = record.room_type
+        td = record.price_per_night
+        td = record.capacity
+        td = link_to "Открыть", room_path(record)

@@ -1,0 +1,7 @@
+h1 Номера
+.row.g-3
+  - @rooms.each do |room|
+    .col-md-6
+      = render "room_card", room: room
+- if @rooms.empty?
+  p Номеров нет.

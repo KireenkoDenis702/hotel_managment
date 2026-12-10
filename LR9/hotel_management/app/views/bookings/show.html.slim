@@ -1,0 +1,16 @@
+h1 Бронирования
+dl
+  dt room_id
+  dd = @booking.room_id
+  dt guest_id
+  dd = @booking.guest_id
+  dt check_in
+  dd = @booking.check_in
+  dt check_out
+  dd = @booking.check_out
+  dt status
+  dd = @booking.status
+= link_to "Назад", bookings_path
+
+= link_to "Редактировать", edit_booking_path(@booking), class: "btn btn-outline-primary"
+= button_to "Удалить", booking_path(@booking), method: :delete, class: "btn btn-outline-danger", form: { data: { turbo_confirm: "Удалить бронирование?" } }

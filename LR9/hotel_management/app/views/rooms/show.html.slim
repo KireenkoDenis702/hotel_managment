@@ -1,0 +1,10 @@
+h1 Номер #{@room.number}
+dl
+  dt Тип номера
+  dd = @room.room_type
+  dt Цена за ночь
+  dd #{room_price(@room)}
+  dt Вместимость
+  dd = @room.capacity
+= render "booking_form"
+= link_to "К списку номеров", rooms_path

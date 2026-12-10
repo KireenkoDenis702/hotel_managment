@@ -1,0 +1,21 @@
+h1 Бронирования
+table.table.table-striped
+  thead
+    tr
+      th room_id
+      th guest_id
+      th check_in
+      th check_out
+      th status
+      th Детали
+  tbody
+    - @bookings.each do |record|
+      tr
+        td = record.room_id
+        td = record.guest_id
+        td = record.check_in
+        td = record.check_out
+        td = record.status
+        td = link_to "Открыть", booking_path(record)
+
+= link_to "Новое бронирование", new_booking_path, class: "btn btn-primary"

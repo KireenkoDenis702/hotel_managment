@@ -1,0 +1,19 @@
+= render "shared/errors", record: booking
+= form_with model: booking, data: { controller: "booking-price" } do |f|
+  .field
+    = f.label :room_id, "Номер", class: "form-label"
+    = f.select :room_id, options_for_select(@rooms.map { |r| ["#{r.number} — #{room_price(r)}", r.id, { data: { price: r.price_per_night.to_s } }] }, booking.room_id), { include_blank: "Выберите номер" }, class: "form-select", data: { booking_price_target: "room", action: "change->booking-price#calculate" }
+  .field
+    = f.label :guest_id, "Гость", class: "form-label"
+    = f.collection_select :guest_id, @guests, :id, :name, { include_blank: "Выберите гостя" }, class: "form-select"
+  .field
+    = f.label :check_in, "Дата заезда", class: "form-label"
+    = f.date_field :check_in, class: "form-control", required: true, data: { booking_price_target: "from", action: "change->booking-price#calculate" }
+  .field
+    = f.label :check_out, "Дата выезда", class: "form-label"
+    = f.date_field :check_out, class: "form-control", required: true, data: { booking_price_target: "to", action: "change->booking-price#calculate" }
+  .field
+    = f.label :status, "Статус", class: "form-label"
+    = f.select :status, %w[pending confirmed cancelled], { include_blank: "По умолчанию" }, class: "form-select"
+  p.alert.alert-info data-booking-price-target="total" Выберите номер и даты.
+  = f.submit "Сохранить", class: "btn btn-primary"

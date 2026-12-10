@@ -1,0 +1,7 @@
+article.card.h-100
+  .card-body
+    h2.h5 Номер #{room.number}
+    p.card-text Тип: #{room.room_type}
+    p.card-text Цена за ночь: #{room_price(room)}
+    p.card-text Вместимость: #{room.capacity}
+    = link_to "Подробнее", room_path(room), class: "btn btn-outline-primary"
